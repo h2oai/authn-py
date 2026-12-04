@@ -73,7 +73,7 @@ template = "test"
 
 [tool.hatch.envs.lint]
 dependencies = [
-  "mypy~=2.4",
+  "ty~=1.1",
   "ruff==0.17",
 ]
 features = ["discovery"]
@@ -82,7 +82,7 @@ features = ["discovery"]
 check = [
   "ruff format --check .",
   "ruff check .",
-  "mypy src",
+  "ty check src",
 ]
 fix = [
   "ruff check --fix .",
