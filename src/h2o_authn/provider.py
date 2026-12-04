@@ -112,6 +112,8 @@ class _BaseTokenProvider:
         return data
 
     def _fetch_discovery(self, client):
+        if self._issuer_url is None:
+            raise RuntimeError("issuer_url is required for discovery")
         uri = self._issuer_url.rstrip("/") + "/.well-known/openid-configuration"
         return client.get(uri)
 
